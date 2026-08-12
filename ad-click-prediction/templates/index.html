@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Ad Click Prediction</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+
+            width: 430px;
+
+            padding: 30px;
+
+            border-radius: 18px;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1d2671;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        input,
+        select {
+
+            width: 100%;
+
+            padding: 10px;
+
+            margin-top: 6px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 7px;
+
+            box-sizing: border-box;
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 12px;
+
+            margin-top: 25px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #1d2671;
+
+            color: white;
+
+            font-size: 16px;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #14194f;
+        }
+
+        .result {
+
+            text-align: center;
+
+            margin-top: 25px;
+
+            padding: 18px;
+
+            border-radius: 10px;
+
+            background: #f3f3f3;
+        }
+
+        .probability {
+            font-size: 18px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <h1>📢 Ad Click Prediction</h1>
+
+    <p class="subtitle">
+        Predict whether a user will click an advertisement
+    </p>
+
+
+    <form action="/predict" method="POST">
+
+
+        <label>User Age</label>
+
+        <input
+            type="number"
+            name="age"
+            min="10"
+            max="100"
+            required
+        >
+
+
+        <label>Time Spent on Website (minutes)</label>
+
+        <input
+            type="number"
+            name="time_spent"
+            min="1"
+            required
+        >
+
+
+        <label>Pages Viewed</label>
+
+        <input
+            type="number"
+            name="pages_viewed"
+            min="1"
+            required
+        >
+
+
+        <label>Previous Advertisement Clicks</label>
+
+        <input
+            type="number"
+            name="previous_clicks"
+            min="0"
+            required
+        >
+
+
+        <label>Device</label>
+
+        <select name="mobile_user">
+
+            <option value="1">
+                Mobile
+            </option>
+
+            <option value="0">
+                Desktop
+            </option>
+
+        </select>
+
+
+        <button type="submit">
+            Predict Click
+        </button>
+
+
+    </form>
+
+
+    {% if prediction %}
+
+    <div class="result">
+
+        <h2>{{ prediction }}</h2>
+
+        <p class="probability">
+            Click Probability:
+            <strong>{{ probability }}%</strong>
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+</div>
+
+</body>
+
+</html>
